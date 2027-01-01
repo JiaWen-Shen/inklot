@@ -1,0 +1,55 @@
+/* ============================================================================
+   inklot — Tailwind v4 adapter
+   ----------------------------------------------------------------------------
+   For projects that use Tailwind v4 as the utility engine (for example
+   fortune-stick-web). It loads the inklot token layers, then maps Tailwind
+   theme keys to the semantic tokens so utilities like `bg-surface`,
+   `text-mid` and `border-line` resolve to inklot values across both themes
+   and both modes.
+
+   Usage in a Tailwind v4 project, as the single CSS entry:
+
+       @import "inklot/src/tailwind.css";
+
+   Then write utilities (bg-surface, text-mid, ...) plus the signature
+   `.ink-*` classes for the few things utilities cannot express (the
+   double-line frame, the diamond divider).
+
+   Known limit (Tailwind v4): `@theme inline` inlines a token into the
+   generated utility only. It does not publish a queryable `--font-serif`
+   custom property on :root. Custom CSS that needs the font stack must read
+   `var(--ink-ref-font-serif)` / `var(--ink-ref-font-sans)` directly, which
+   the token layers do define. In a next/font project, override those two
+   reference tokens with the next/font variables in your own :root.
+   ============================================================================ */
+
+@import "tailwindcss";
+@import "./01-reference.css";
+@import "./02-semantic.css";
+@import "./03-component.css";
+
+@theme inline {
+  /* colors -> Tailwind color utilities */
+  --color-surface:         var(--ink-sys-surface);
+  --color-surface-raised:  var(--ink-sys-surface-raised);
+  --color-surface-inverse: var(--ink-sys-surface-inverse);
+  --color-ink:             var(--ink-sys-text-strong);
+  --color-body:            var(--ink-sys-text);
+  --color-mid:             var(--ink-sys-text-mid);
+  --color-faint:           var(--ink-sys-text-faint);
+  --color-on-inverse:      var(--ink-sys-text-on-inverse);
+  --color-line:            var(--ink-sys-border);
+  --color-accent:          var(--ink-sys-accent);
+  --color-seal:            var(--ink-sys-accent-emphasis);
+  --color-decor:           var(--ink-sys-decor);
+
+  --color-good: var(--ink-sys-status-good-fg);
+  --color-ok:   var(--ink-sys-status-ok-fg);
+  --color-mid-status: var(--ink-sys-status-mid-fg);
+  --color-low:  var(--ink-sys-status-low-fg);
+  --color-bad:  var(--ink-sys-status-bad-fg);
+
+  /* fonts -> font-serif / font-sans utilities */
+  --font-serif: var(--ink-ref-font-serif);
+  --font-sans:  var(--ink-ref-font-sans);
+}

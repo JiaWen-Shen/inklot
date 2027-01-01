@@ -1,0 +1,160 @@
+/* ============================================================================
+   inklot — 01 reference tokens  (--ink-ref-*)
+   ----------------------------------------------------------------------------
+   The raw palette and scales behind every other layer. A theme is a set of
+   reference color values; a mode (light or dark) overrides those values.
+   Do not bind reference color tokens from components. Bind semantic tokens
+   (02) instead. Typography is the exception: type-scale reference tokens are
+   bound on purpose (see docs/architecture.md, "Binding rule").
+
+   Color sources (two deliberate, peer palettes, not one derived from the other):
+     misty  = 聖籤解視覺系統 v3 (fortune-stick-web, DESIGN.md 2026-12-25)
+     warm   = ziwei-chart-web editorial palette
+   Status ramp (shared across themes) = Tailwind green/blue/amber/orange/red,
+   expressed in oklch so the dark set is a hue-locked inversion.
+   ============================================================================ */
+
+:root {
+  /* -- Typography scale (shared, theme-independent) ----------------------- */
+  --ink-ref-font-serif: "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", serif;
+  --ink-ref-font-sans:  "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+
+  --ink-ref-text-3xs: 0.55rem;
+  --ink-ref-text-2xs: 0.6rem;
+  --ink-ref-text-xs:  0.66rem;
+  --ink-ref-text-sm:  0.72rem;
+  --ink-ref-text-md:  0.8rem;
+  --ink-ref-text-lg:  0.86rem;
+  --ink-ref-text-xl:  0.95rem;
+  --ink-ref-text-2xl: 1.05rem;
+  --ink-ref-text-3xl: 1.2rem;
+  --ink-ref-text-4xl: 1.3rem;
+  --ink-ref-text-display: clamp(1.5rem, 3.4vw, 2.1rem);
+  --ink-ref-text-hero:    clamp(4.5rem, 13vw, 7rem);
+
+  --ink-ref-tracking-tight: 0.04em;
+  --ink-ref-tracking-wide:  0.1em;
+  --ink-ref-tracking-wider: 0.16em;
+  --ink-ref-tracking-widest: 0.3em;
+  --ink-ref-tracking-seal:  0.5em;
+
+  --ink-ref-weight-thin: 200;
+  --ink-ref-weight-light: 300;
+  --ink-ref-weight-regular: 400;
+  --ink-ref-weight-semibold: 600;
+  --ink-ref-weight-bold: 700;
+
+  --ink-ref-leading-tight: 1.35;
+  --ink-ref-leading-snug: 1.7;
+  --ink-ref-leading-normal: 1.9;
+  --ink-ref-leading-relaxed: 2;
+  --ink-ref-leading-loose: 2.1;
+
+  /* -- Structure (shared) ------------------------------------------------- */
+  --ink-ref-border-hair: 1px;
+  --ink-ref-border-thick: 2px;
+  --ink-ref-radius-none: 0;
+  --ink-ref-radius-sm: 2px;
+  --ink-ref-ease-out: cubic-bezier(0.34, 0.7, 0.27, 1);
+
+  /* -- Status ramp · light (shared) --------------------------------------- */
+  --ink-ref-status-good-fg: oklch(52.7% 0.154 150.069);
+  --ink-ref-status-good-bg: oklch(98.2% 0.018 155.826);
+  --ink-ref-status-good-bd: oklch(92.5% 0.084 155.995);
+  --ink-ref-status-ok-fg:   oklch(48.8% 0.243 264.376);
+  --ink-ref-status-ok-bg:   oklch(97% 0.014 254.604);
+  --ink-ref-status-ok-bd:   oklch(88.2% 0.059 254.128);
+  --ink-ref-status-mid-fg:  oklch(55.5% 0.163 48.998);
+  --ink-ref-status-mid-bg:  oklch(98.7% 0.022 95.277);
+  --ink-ref-status-mid-bd:  oklch(92.4% 0.12 95.746);
+  --ink-ref-status-low-fg:  oklch(55.3% 0.195 38.402);
+  --ink-ref-status-low-bg:  oklch(98% 0.016 73.684);
+  --ink-ref-status-low-bd:  oklch(90.1% 0.076 70.697);
+  --ink-ref-status-bad-fg:  oklch(50.5% 0.213 27.518);
+  --ink-ref-status-bad-bg:  oklch(97.1% 0.013 17.38);
+  --ink-ref-status-bad-bd:  oklch(88.5% 0.062 18.334);
+
+  /* -- Brand palette · misty (default theme) · light ---------------------- */
+  --ink-ref-ink:       #15293C; /* strongest: titles, inverse surfaces (12.7:1 on bg) */
+  --ink-ref-ink-body:  #1B3245; /* body text */
+  --ink-ref-ink-mid:   #3F5E77; /* secondary text (5.9:1) */
+  --ink-ref-ink-faint: #6B8599; /* labels, hints (3.3:1 — decorative, not body) */
+  --ink-ref-on-ink:    #FFFFFF; /* text on an ink surface */
+  --ink-ref-bg:        #EEEEEE; /* page background (neutral gray, not palette cream) */
+  --ink-ref-surface:   #F8F8F8; /* one step brighter than the page */
+  --ink-ref-line:      #A6C8E2; /* solid border stroke */
+  --ink-ref-accent:    #619DC6; /* focus ring, secondary emphasis (never text) */
+  --ink-ref-seal:      #B04E2A; /* shu red: kicker, hover, seal accent (4.5:1) */
+  --ink-ref-decor:     #F4BAA3; /* peach: diamonds, divider midpoint (decoration only) */
+  --ink-ref-rule:        rgba(21, 41, 60, 0.12); /* hairline */
+  --ink-ref-rule-strong: rgba(21, 41, 60, 0.2);  /* card border */
+}
+
+/* -- Brand palette · misty · dark --------------------------------------- */
+:root.dark,
+:root[data-mode="dark"] {
+  --ink-ref-ink:       #E6EFF6;
+  --ink-ref-ink-body:  #E8F0F6;
+  --ink-ref-ink-mid:   #BBD0DF;
+  --ink-ref-ink-faint: #8FA7B8;
+  --ink-ref-on-ink:    #10202E;
+  --ink-ref-bg:        #10202E;
+  --ink-ref-surface:   #17293A;
+  --ink-ref-line:      #2C4254;
+  --ink-ref-accent:    #A6C8E2;
+  --ink-ref-seal:      #F4BAA3;
+  --ink-ref-decor:     #F4BAA3;
+  --ink-ref-rule:        rgba(255, 255, 255, 0.08);
+  --ink-ref-rule-strong: rgba(255, 255, 255, 0.14);
+
+  --ink-ref-status-good-fg: oklch(85% 0.12 150);
+  --ink-ref-status-good-bg: oklch(28% 0.045 150);
+  --ink-ref-status-good-bd: oklch(40% 0.07 150);
+  --ink-ref-status-ok-fg:   oklch(85% 0.1 254);
+  --ink-ref-status-ok-bg:   oklch(28% 0.045 254);
+  --ink-ref-status-ok-bd:   oklch(40% 0.07 254);
+  --ink-ref-status-mid-fg:  oklch(85% 0.12 80);
+  --ink-ref-status-mid-bg:  oklch(28% 0.045 80);
+  --ink-ref-status-mid-bd:  oklch(40% 0.07 80);
+  --ink-ref-status-low-fg:  oklch(85% 0.12 50);
+  --ink-ref-status-low-bg:  oklch(28% 0.045 50);
+  --ink-ref-status-low-bd:  oklch(40% 0.07 50);
+  --ink-ref-status-bad-fg:  oklch(85% 0.1 25);
+  --ink-ref-status-bad-bg:  oklch(28% 0.045 25);
+  --ink-ref-status-bad-bd:  oklch(40% 0.07 25);
+}
+
+/* -- Brand palette · warm (legacy theme) · light ------------------------ */
+:root[data-theme="warm"] {
+  --ink-ref-ink:       #10202E;
+  --ink-ref-ink-body:  #1A2C39;
+  --ink-ref-ink-mid:   #3C5163;
+  --ink-ref-ink-faint: #8397A8;
+  --ink-ref-on-ink:    #F4F1EA;
+  --ink-ref-bg:        #EEEEEE;
+  --ink-ref-surface:   #FFFFFF;
+  --ink-ref-line:      #C3CCD3;
+  --ink-ref-accent:    #2F6F7E; /* teal */
+  --ink-ref-seal:      #B3402F; /* shu red */
+  --ink-ref-decor:     #C8956D; /* ochre */
+  --ink-ref-rule:        #DFE4E8;
+  --ink-ref-rule-strong: #C3CCD3;
+}
+
+/* -- Brand palette · warm · dark (derived) ------------------------------ */
+:root[data-theme="warm"].dark,
+:root[data-theme="warm"][data-mode="dark"] {
+  --ink-ref-ink:       #EEF2F4;
+  --ink-ref-ink-body:  #E3E9EC;
+  --ink-ref-ink-mid:   #AEBCC5;
+  --ink-ref-ink-faint: #7E909B;
+  --ink-ref-on-ink:    #141B22;
+  --ink-ref-bg:        #141B22;
+  --ink-ref-surface:   #1B242D;
+  --ink-ref-line:      #33414C;
+  --ink-ref-accent:    #6FB3C0;
+  --ink-ref-seal:      #E08A6F;
+  --ink-ref-decor:     #D8B48F;
+  --ink-ref-rule:        rgba(255, 255, 255, 0.08);
+  --ink-ref-rule-strong: rgba(255, 255, 255, 0.14);
+}

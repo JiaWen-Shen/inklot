@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="misty">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>inklot — specimen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&family=Noto+Serif+TC:wght@200;300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../dist/inklot.css">
+<style>
+  /* specimen-only layout, not part of the design system */
+  body { padding: 0; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 22px 64px; }
+  .bar {
+    position: sticky; top: 0; z-index: 30;
+    display: flex; gap: 18px; align-items: center; flex-wrap: wrap;
+    background: var(--ink-sys-surface-inverse); color: var(--ink-sys-text-on-inverse);
+    padding: 11px 22px;
+  }
+  .bar b { font-family: var(--ink-ref-font-serif); letter-spacing: .18em; font-weight: 400; }
+  .bar label { font-size: .72rem; letter-spacing: .1em; display: flex; gap: 6px; align-items: center; }
+  .bar select { font: inherit; padding: 3px 8px; }
+  section { margin: 40px 0; }
+  section > h2.sec {
+    font-size: .6rem; letter-spacing: .45em; color: var(--ink-sys-text-faint);
+    text-transform: uppercase; border-top: 1px solid var(--ink-sys-rule);
+    padding-top: 12px; margin-bottom: 18px;
+  }
+  .row { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-end; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+  .sw { border: 1px solid var(--ink-sys-rule); padding: 10px; font-size: .64rem; letter-spacing: .04em; }
+  .sw .chip { height: 42px; border: 1px solid var(--ink-sys-rule); margin-bottom: 6px; }
+  .grid2 { display: grid; grid-template-columns: 340px 1fr; gap: 24px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="ink-page">
+
+<div class="bar">
+  <b>inklot</b>
+  <label>theme
+    <select id="theme"><option value="misty">misty</option><option value="warm">warm</option></select>
+  </label>
+  <label>mode
+    <select id="mode"><option value="light">light</option><option value="dark">dark</option></select>
+  </label>
+  <span style="margin-left:auto;font-size:.66rem;letter-spacing:.1em;opacity:.7">swap theme and mode to check every combination</span>
+</div>
+
+<div class="wrap">
+
+  <section>
+    <div class="ink-kicker">SPECIMEN · 視覺樣本</div>
+    <h1 class="ink-title">inklot design system</h1>
+    <p class="ink-lede" style="margin-top:8px">東方 editorial 語言 — serif 與 sans 配對、寬字距、細字重、朱紅印章強調、無填色方角邊框。</p>
+  </section>
+
+  <section>
+    <h2 class="sec">Palette (semantic roles)</h2>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:var(--ink-sys-surface)"></div>surface</div>
+      <div class="sw"><div class="chip" style="background:var(--ink-sys-surface-raised)"></div>surface-raised</div>
+      <div class="sw"><div class="chip" style="background:var(--ink-sys-surface-inverse)"></div>surface-inverse</div>
+      <div class="sw"><div class="chip" style="background:var(--ink-sys-text-strong)"></div>text-strong</div>
+      <div class="sw"><div class="chip" style="background:var(--ink-sys-text-mid)"></div>text-mid</div>
+      <div class="sw"><div class="chip" style="background:var(--ink-sys-accent)"></div>accent</div>
+      <div class="sw"><div class="chip" style="background:var(--ink-sys-accent-emphasis)"></div>accent-emphasis (seal)</div>
+      <div class="sw"><div class="chip" style="background:var(--ink-sys-decor)"></div>decor</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">Frame, divider, prose</h2>
+    <div class="grid2">
+      <div class="ink-frame">
+        <div class="ink-kicker">甲子 · 屬木</div>
+        <div style="font-family:var(--ink-ref-font-serif);font-weight:200;font-size:var(--ink-ref-text-hero);line-height:.85;color:var(--ink-sys-text-strong);margin:14px 0 4px">23</div>
+        <div style="font-size:.72rem;letter-spacing:.3em;color:var(--ink-sys-text-faint)">第二十三籤</div>
+        <hr class="ink-divider">
+        <p style="font-family:var(--ink-ref-font-serif);font-weight:300;line-height:2;letter-spacing:.1em;color:var(--ink-sys-text-mid);margin:0">
+          月出光輝本清時<br>浮雲總是蔽蘿施<br>戶內用心再作福<br>前途變怪自然知
+        </p>
+      </div>
+      <div class="ink-prose">
+        <h2>吉凶評估</h2>
+        <p>此籤屬<strong>中上</strong>。雲開見月，前途漸明，惟須先盡人事。</p>
+        <hr>
+        <h3>針對問題的解讀</h3>
+        <p>所問之事，宜守不宜進。等待時機成熟，自有轉圜。</p>
+        <ul><li>工作：穩中求進</li><li>財運：不宜投機</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">Status pills</h2>
+    <div class="row">
+      <span class="ink-pill ink-pill--good">上上</span>
+      <span class="ink-pill ink-pill--ok">中吉</span>
+      <span class="ink-pill ink-pill--mid">中平</span>
+      <span class="ink-pill ink-pill--low">中下</span>
+      <span class="ink-pill ink-pill--bad">下下</span>
+      <span class="ink-tag">tag</span>
+      <span class="ink-tag ink-tag--accent">accent</span>
+      <span class="ink-tag ink-tag--seal">seal</span>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">Buttons, segmented control</h2>
+    <div class="row">
+      <button class="ink-btn">排盤</button>
+      <button class="ink-btn ink-btn--ghost">下載 JSON</button>
+      <button class="ink-btn ink-btn--seal">解讀</button>
+      <button class="ink-btn" disabled>disabled</button>
+      <div class="ink-seg">
+        <button class="is-active">命盤</button>
+        <button>依月份</button>
+        <button>列印</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">Form field</h2>
+    <div class="ink-field-row">
+      <div class="ink-field"><label for="d">出生日期</label><input id="d" type="date"></div>
+      <div class="ink-field"><label for="g">性別</label><select id="g"><option>女</option><option>男</option></select></div>
+      <div class="ink-field"><label for="y">流年</label><input id="y" type="number" value="2027" style="width:7em"><span class="ink-hint">西元年</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">Accordion</h2>
+    <details class="ink-details" open>
+      <summary>命盤依據</summary>
+      <div class="ink-details-body">排盤採真太陽時修正，演算法見 Meeus《Astronomical Algorithms》。</div>
+    </details>
+    <details class="ink-details">
+      <summary>免責聲明</summary>
+      <div class="ink-details-body">本頁僅供研究與娛樂參考，不構成醫療、法律或投資建議。</div>
+    </details>
+  </section>
+
+</div>
+
+<script>
+  const html = document.documentElement;
+  const sync = () => {
+    html.setAttribute("data-theme", document.getElementById("theme").value);
+    html.setAttribute("data-mode", document.getElementById("mode").value);
+  };
+  document.getElementById("theme").addEventListener("change", sync);
+  document.getElementById("mode").addEventListener("change", sync);
+  sync();
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+{
+  "$comment": "Component manifest. Every .ink-* class in src/03-component.css is listed here with the semantic tokens it binds. tools/check-manifest.mjs fails if the CSS and this file disagree, so a new or renamed class cannot ship unrecorded. 'tokens' records intent for review; it is not auto-verified.",
+  "version": "0.1.0",
+  "components": [
+    {
+      "name": "page",
+      "classes": ["ink-page"],
+      "tokens": ["--ink-sys-surface", "--ink-sys-text"]
+    },
+    {
+      "name": "kicker",
+      "classes": ["ink-kicker"],
+      "tokens": ["--ink-sys-accent-emphasis"]
+    },
+    {
+      "name": "title",
+      "classes": ["ink-title", "ink-lede", "ink-subtitle"],
+      "tokens": ["--ink-sys-text-strong", "--ink-sys-text-faint"]
+    },
+    {
+      "name": "frame",
+      "classes": ["ink-frame"],
+      "tokens": ["--ink-sys-rule", "--ink-sys-rule-strong"]
+    },
+    {
+      "name": "divider",
+      "classes": ["ink-rule", "ink-divider", "ink-divider-soft"],
+      "tokens": ["--ink-sys-rule", "--ink-sys-border", "--ink-sys-decor"]
+    },
+    {
+      "name": "button",
+      "classes": ["ink-btn", "ink-btn--ghost", "ink-btn--seal"],
+      "tokens": ["--ink-sys-surface-inverse", "--ink-sys-text-on-inverse", "--ink-sys-text", "--ink-sys-accent-emphasis"]
+    },
+    {
+      "name": "pill-and-tag",
+      "classes": [
+        "ink-pill", "ink-pill--good", "ink-pill--ok", "ink-pill--mid", "ink-pill--low", "ink-pill--bad",
+        "ink-tag", "ink-tag--accent", "ink-tag--seal"
+      ],
+      "tokens": ["--ink-sys-border", "--ink-sys-text-mid", "--ink-sys-status-good-fg", "--ink-sys-status-ok-fg", "--ink-sys-status-mid-fg", "--ink-sys-status-low-fg", "--ink-sys-status-bad-fg", "--ink-sys-accent", "--ink-sys-accent-emphasis"]
+    },
+    {
+      "name": "field",
+      "classes": ["ink-field", "ink-field-row", "ink-hint"],
+      "tokens": ["--ink-sys-text-mid", "--ink-sys-surface-raised", "--ink-sys-text", "--ink-sys-rule-strong", "--ink-sys-focus", "--ink-sys-text-faint"]
+    },
+    {
+      "name": "accordion",
+      "classes": ["ink-details", "ink-details-body"],
+      "tokens": ["--ink-sys-rule", "--ink-sys-text-strong", "--ink-sys-accent", "--ink-sys-text"]
+    },
+    {
+      "name": "segmented-control",
+      "classes": ["ink-seg"],
+      "tokens": ["--ink-sys-border", "--ink-sys-text-mid", "--ink-sys-text-strong", "--ink-sys-surface-inverse", "--ink-sys-text-on-inverse"]
+    },
+    {
+      "name": "prose",
+      "classes": ["ink-prose"],
+      "tokens": ["--ink-sys-text-strong", "--ink-sys-text", "--ink-sys-border", "--ink-sys-decor"]
+    },
+    {
+      "name": "reveal",
+      "classes": ["ink-reveal", "ink-reveal-d1", "ink-reveal-d2", "ink-reveal-d3"],
+      "tokens": []
+    },
+    {
+      "name": "link",
+      "classes": ["ink-link"],
+      "tokens": []
+    }
+  ]
+}

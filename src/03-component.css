@@ -1,0 +1,358 @@
+/* ============================================================================
+   inklot — 03 component tokens and classes  (--ink-comp-*, .ink-*)
+   ----------------------------------------------------------------------------
+   A thin set of signature primitives that appear in more than one project and
+   that generic component libraries do not carry: the double-line frame, the
+   shu-red kicker, the diamond divider, the native <details> accordion, status
+   pills. Each class binds semantic tokens (02). Component tokens (--ink-comp-*)
+   hold structural values only (padding, offset), never color — color comes
+   from semantic tokens. Typography binds the type-scale reference tokens,
+   which is the one allowed reference binding (see docs/architecture.md).
+
+   This layer is optional. A project can load only 01 + 02 and style with the
+   Tailwind adapter or its own CSS.
+   ============================================================================ */
+
+:root {
+  --ink-comp-frame-pad-block: 32px;
+  --ink-comp-frame-pad-inline: 32px;
+  --ink-comp-frame-pad-block-sm: 28px;
+  --ink-comp-frame-pad-inline-sm: 24px;
+  --ink-comp-frame-offset: 6px;
+  --ink-comp-btn-pad-block: 9px;
+  --ink-comp-btn-pad-inline: 20px;
+  --ink-comp-pill-pad-block: 2px;
+  --ink-comp-pill-pad-inline: 11px;
+  --ink-comp-field-gap: 5px;
+}
+
+/* -- Page base (opt in on <body class="ink-page">) ---------------------- */
+.ink-page {
+  margin: 0;
+  background: var(--ink-sys-surface);
+  color: var(--ink-sys-text);
+  font-family: var(--ink-ref-font-sans);
+  font-weight: var(--ink-ref-weight-light);
+  line-height: var(--ink-ref-leading-normal);
+  max-width: 100vw;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* -- Typography --------------------------------------------------------- */
+.ink-kicker {
+  font-family: var(--ink-ref-font-sans);
+  font-size: var(--ink-ref-text-2xs);
+  letter-spacing: var(--ink-ref-tracking-seal);
+  color: var(--ink-sys-accent-emphasis);
+}
+
+.ink-title {
+  font-family: var(--ink-ref-font-serif);
+  font-weight: var(--ink-ref-weight-light);
+  font-size: var(--ink-ref-text-display);
+  letter-spacing: var(--ink-ref-tracking-wide);
+  line-height: var(--ink-ref-leading-tight);
+  color: var(--ink-sys-text-strong);
+  margin: 0;
+}
+
+.ink-lede {
+  font-size: var(--ink-ref-text-md);
+  letter-spacing: var(--ink-ref-tracking-wide);
+  color: var(--ink-sys-text-mid); /* a lede is a full sentence: bind text-mid, which holds AA */
+  margin: 0;
+}
+
+.ink-subtitle {
+  font-size: var(--ink-ref-text-sm);
+  letter-spacing: var(--ink-ref-tracking-widest);
+  color: var(--ink-sys-text-faint);
+}
+
+/* -- Frame: double-line border card (no fill, square corners) ----------- */
+.ink-frame {
+  position: relative;
+  padding: var(--ink-comp-frame-pad-block) var(--ink-comp-frame-pad-inline);
+  border: var(--ink-ref-border-hair) solid var(--ink-sys-rule-strong);
+  outline: var(--ink-ref-border-hair) solid var(--ink-sys-rule);
+  outline-offset: var(--ink-comp-frame-offset);
+}
+@media (max-width: 700px) {
+  .ink-frame {
+    padding: var(--ink-comp-frame-pad-block-sm) var(--ink-comp-frame-pad-inline-sm);
+  }
+}
+
+/* -- Rules and dividers ------------------------------------------------- */
+.ink-rule {
+  border: none;
+  height: var(--ink-ref-border-hair);
+  background: var(--ink-sys-rule);
+  margin: 1.5rem 0;
+}
+
+/* line - diamond - line */
+.ink-divider {
+  border: none;
+  height: var(--ink-ref-border-hair);
+  background: var(--ink-sys-border);
+  margin: 1.75rem 0;
+  position: relative;
+}
+.ink-divider::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  background: var(--ink-sys-decor);
+  opacity: 0.6;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* soft gradient divider */
+.ink-divider-soft {
+  position: relative;
+  height: var(--ink-ref-border-thick);
+  border: none;
+  margin: 1.5rem 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--ink-sys-border) 20%,
+    var(--ink-sys-decor) 50%,
+    var(--ink-sys-border) 80%,
+    transparent 100%
+  );
+}
+
+/* -- Buttons ------------------------------------------------------------ */
+.ink-btn {
+  font-family: var(--ink-ref-font-sans);
+  font-size: var(--ink-ref-text-sm);
+  letter-spacing: var(--ink-ref-tracking-wider);
+  cursor: pointer;
+  padding: var(--ink-comp-btn-pad-block) var(--ink-comp-btn-pad-inline);
+  border: var(--ink-ref-border-hair) solid var(--ink-sys-surface-inverse);
+  background: var(--ink-sys-surface-inverse);
+  color: var(--ink-sys-text-on-inverse);
+  border-radius: var(--ink-ref-radius-none);
+  transition: background 0.15s var(--ink-ref-ease-out), color 0.15s var(--ink-ref-ease-out);
+}
+.ink-btn--ghost {
+  background: transparent;
+  color: var(--ink-sys-text);
+}
+.ink-btn--ghost:hover {
+  background: var(--ink-sys-surface-inverse);
+  color: var(--ink-sys-text-on-inverse);
+}
+.ink-btn--seal {
+  border-color: var(--ink-sys-accent-emphasis);
+  background: transparent;
+  color: var(--ink-sys-accent-emphasis);
+}
+.ink-btn--seal:hover {
+  background: var(--ink-sys-accent-emphasis);
+  color: var(--ink-sys-text-on-inverse);
+}
+.ink-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* -- Pills (status) ----------------------------------------------------- */
+.ink-pill,
+.ink-tag {
+  display: inline-block;
+  font-size: var(--ink-ref-text-xs);
+  letter-spacing: var(--ink-ref-tracking-wide);
+  padding: var(--ink-comp-pill-pad-block) var(--ink-comp-pill-pad-inline);
+  border: var(--ink-ref-border-hair) solid var(--ink-sys-border);
+  color: var(--ink-sys-text-mid);
+}
+.ink-pill--good { color: var(--ink-sys-status-good-fg); background: var(--ink-sys-status-good-bg); border-color: var(--ink-sys-status-good-bd); }
+.ink-pill--ok   { color: var(--ink-sys-status-ok-fg);   background: var(--ink-sys-status-ok-bg);   border-color: var(--ink-sys-status-ok-bd); }
+.ink-pill--mid  { color: var(--ink-sys-status-mid-fg);  background: var(--ink-sys-status-mid-bg);  border-color: var(--ink-sys-status-mid-bd); }
+.ink-pill--low  { color: var(--ink-sys-status-low-fg);  background: var(--ink-sys-status-low-bg);  border-color: var(--ink-sys-status-low-bd); }
+.ink-pill--bad  { color: var(--ink-sys-status-bad-fg);  background: var(--ink-sys-status-bad-bg);  border-color: var(--ink-sys-status-bad-bd); }
+
+.ink-tag--accent { border-color: var(--ink-sys-accent); color: var(--ink-sys-accent); }
+.ink-tag--seal   { border-color: var(--ink-sys-accent-emphasis); color: var(--ink-sys-accent-emphasis); }
+
+/* -- Form field --------------------------------------------------------- */
+.ink-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ink-comp-field-gap);
+}
+/* Row of fields. Aligns to the top so single-line labels line up and every
+   input shares the same baseline, even when one field carries a hint or a
+   longer label. A hint hangs below its input without shifting the row. */
+.ink-field-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 22px;
+  align-items: start;
+}
+.ink-field > label {
+  font-size: var(--ink-ref-text-xs);
+  letter-spacing: var(--ink-ref-tracking-wider);
+  color: var(--ink-sys-text-mid);
+}
+.ink-field input,
+.ink-field select {
+  font-family: var(--ink-ref-font-sans);
+  font-size: var(--ink-ref-text-lg);
+  padding: 7px 9px;
+  border: var(--ink-ref-border-hair) solid var(--ink-sys-rule-strong);
+  background: var(--ink-sys-surface-raised);
+  color: var(--ink-sys-text);
+  border-radius: var(--ink-ref-radius-none);
+}
+.ink-field input:focus-visible,
+.ink-field select:focus-visible {
+  outline: var(--ink-ref-border-thick) solid var(--ink-sys-focus);
+  outline-offset: 1px;
+}
+.ink-field .ink-hint {
+  font-size: var(--ink-ref-text-xs);
+  letter-spacing: var(--ink-ref-tracking-tight);
+  color: var(--ink-sys-text-faint);
+}
+
+/* -- Accordion: native <details> with a rotating marker ----------------- */
+.ink-details {
+  border-bottom: var(--ink-ref-border-hair) solid var(--ink-sys-rule);
+}
+.ink-details > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 4px;
+  font-family: var(--ink-ref-font-serif);
+  font-size: var(--ink-ref-text-xl);
+  letter-spacing: var(--ink-ref-tracking-wide);
+  color: var(--ink-sys-text-strong);
+}
+.ink-details > summary::-webkit-details-marker { display: none; }
+.ink-details > summary::before {
+  content: "\25B8"; /* ▸ */
+  font-size: var(--ink-ref-text-xs);
+  color: var(--ink-sys-accent);
+  transition: transform 0.18s var(--ink-ref-ease-out);
+}
+.ink-details[open] > summary::before { transform: rotate(90deg); }
+.ink-details-body {
+  padding: 2px 4px 20px 24px;
+  font-size: var(--ink-ref-text-lg);
+  line-height: var(--ink-ref-leading-loose);
+  color: var(--ink-sys-text);
+}
+
+/* -- Segmented control -------------------------------------------------- */
+.ink-seg {
+  display: inline-flex;
+  border: var(--ink-ref-border-hair) solid var(--ink-sys-border);
+}
+.ink-seg > button {
+  font-family: var(--ink-ref-font-sans);
+  font-size: var(--ink-ref-text-sm);
+  letter-spacing: var(--ink-ref-tracking-wide);
+  padding: 6px 18px;
+  border: none;
+  background: transparent;
+  color: var(--ink-sys-text-mid);
+  cursor: pointer;
+  transition: background 0.15s var(--ink-ref-ease-out), color 0.15s var(--ink-ref-ease-out);
+}
+.ink-seg > button + button { border-left: var(--ink-ref-border-hair) solid var(--ink-sys-border); }
+.ink-seg > button:hover { color: var(--ink-sys-text-strong); }
+.ink-seg > button[aria-selected="true"],
+.ink-seg > button.is-active {
+  background: var(--ink-sys-surface-inverse);
+  color: var(--ink-sys-text-on-inverse);
+}
+
+/* -- Long-form prose (markdown output) ---------------------------------- */
+.ink-prose {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.ink-prose h2 {
+  font-family: var(--ink-ref-font-serif);
+  color: var(--ink-sys-text-strong);
+  font-size: var(--ink-ref-text-3xl);
+  font-weight: var(--ink-ref-weight-bold);
+  margin: 1.75rem 0 0.5rem;
+}
+.ink-prose h2:first-of-type { margin-top: 0.75rem; }
+.ink-prose h3 {
+  color: var(--ink-sys-text);
+  font-size: var(--ink-ref-text-2xl);
+  font-weight: var(--ink-ref-weight-semibold);
+  letter-spacing: 0.02em;
+  margin: 1.25rem 0 0.5rem;
+}
+.ink-prose p { line-height: var(--ink-ref-leading-normal); margin-bottom: 0.75rem; }
+.ink-prose strong { font-weight: var(--ink-ref-weight-semibold); }
+.ink-prose ul,
+.ink-prose ol { padding-left: 1.25rem; margin-bottom: 0.75rem; }
+.ink-prose li { line-height: var(--ink-ref-leading-normal); margin-bottom: 0.25rem; }
+.ink-prose hr {
+  border: none;
+  height: var(--ink-ref-border-hair);
+  background: var(--ink-sys-border);
+  margin: 1.75rem 0;
+  position: relative;
+}
+.ink-prose hr::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  background: var(--ink-sys-decor);
+  opacity: 0.5;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* -- Reveal animation --------------------------------------------------- */
+@keyframes ink-roll-from-left {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: none; }
+}
+.ink-reveal { animation: ink-roll-from-left 0.55s var(--ink-ref-ease-out) both; }
+.ink-reveal-d1 { animation-delay: 0.08s; }
+.ink-reveal-d2 { animation-delay: 0.16s; }
+.ink-reveal-d3 { animation-delay: 0.24s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-reveal { animation: none; }
+  .ink-details > summary::before { transition: none; }
+}
+
+/* -- Animated underline link -------------------------------------------- */
+.ink-link {
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+}
+.ink-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: var(--ink-ref-border-hair);
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s var(--ink-ref-ease-out);
+}
+.ink-link:hover::after { transform: scaleX(1); transform-origin: left; }

@@ -1,0 +1,576 @@
+/* inklot — full bundle (tokens + components). Built from src/ by tools/build.mjs. Do not edit by hand. */
+
+/* ============================================================================
+   inklot — 01 reference tokens  (--ink-ref-*)
+   ----------------------------------------------------------------------------
+   The raw palette and scales behind every other layer. A theme is a set of
+   reference color values; a mode (light or dark) overrides those values.
+   Do not bind reference color tokens from components. Bind semantic tokens
+   (02) instead. Typography is the exception: type-scale reference tokens are
+   bound on purpose (see docs/architecture.md, "Binding rule").
+
+   Color sources (two deliberate, peer palettes, not one derived from the other):
+     misty  = 聖籤解視覺系統 v3 (fortune-stick-web, DESIGN.md 2026-12-25)
+     warm   = ziwei-chart-web editorial palette
+   Status ramp (shared across themes) = Tailwind green/blue/amber/orange/red,
+   expressed in oklch so the dark set is a hue-locked inversion.
+   ============================================================================ */
+
+:root {
+  /* -- Typography scale (shared, theme-independent) ----------------------- */
+  --ink-ref-font-serif: "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", serif;
+  --ink-ref-font-sans:  "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+
+  --ink-ref-text-3xs: 0.55rem;
+  --ink-ref-text-2xs: 0.6rem;
+  --ink-ref-text-xs:  0.66rem;
+  --ink-ref-text-sm:  0.72rem;
+  --ink-ref-text-md:  0.8rem;
+  --ink-ref-text-lg:  0.86rem;
+  --ink-ref-text-xl:  0.95rem;
+  --ink-ref-text-2xl: 1.05rem;
+  --ink-ref-text-3xl: 1.2rem;
+  --ink-ref-text-4xl: 1.3rem;
+  --ink-ref-text-display: clamp(1.5rem, 3.4vw, 2.1rem);
+  --ink-ref-text-hero:    clamp(4.5rem, 13vw, 7rem);
+
+  --ink-ref-tracking-tight: 0.04em;
+  --ink-ref-tracking-wide:  0.1em;
+  --ink-ref-tracking-wider: 0.16em;
+  --ink-ref-tracking-widest: 0.3em;
+  --ink-ref-tracking-seal:  0.5em;
+
+  --ink-ref-weight-thin: 200;
+  --ink-ref-weight-light: 300;
+  --ink-ref-weight-regular: 400;
+  --ink-ref-weight-semibold: 600;
+  --ink-ref-weight-bold: 700;
+
+  --ink-ref-leading-tight: 1.35;
+  --ink-ref-leading-snug: 1.7;
+  --ink-ref-leading-normal: 1.9;
+  --ink-ref-leading-relaxed: 2;
+  --ink-ref-leading-loose: 2.1;
+
+  /* -- Structure (shared) ------------------------------------------------- */
+  --ink-ref-border-hair: 1px;
+  --ink-ref-border-thick: 2px;
+  --ink-ref-radius-none: 0;
+  --ink-ref-radius-sm: 2px;
+  --ink-ref-ease-out: cubic-bezier(0.34, 0.7, 0.27, 1);
+
+  /* -- Status ramp · light (shared) --------------------------------------- */
+  --ink-ref-status-good-fg: oklch(52.7% 0.154 150.069);
+  --ink-ref-status-good-bg: oklch(98.2% 0.018 155.826);
+  --ink-ref-status-good-bd: oklch(92.5% 0.084 155.995);
+  --ink-ref-status-ok-fg:   oklch(48.8% 0.243 264.376);
+  --ink-ref-status-ok-bg:   oklch(97% 0.014 254.604);
+  --ink-ref-status-ok-bd:   oklch(88.2% 0.059 254.128);
+  --ink-ref-status-mid-fg:  oklch(55.5% 0.163 48.998);
+  --ink-ref-status-mid-bg:  oklch(98.7% 0.022 95.277);
+  --ink-ref-status-mid-bd:  oklch(92.4% 0.12 95.746);
+  --ink-ref-status-low-fg:  oklch(55.3% 0.195 38.402);
+  --ink-ref-status-low-bg:  oklch(98% 0.016 73.684);
+  --ink-ref-status-low-bd:  oklch(90.1% 0.076 70.697);
+  --ink-ref-status-bad-fg:  oklch(50.5% 0.213 27.518);
+  --ink-ref-status-bad-bg:  oklch(97.1% 0.013 17.38);
+  --ink-ref-status-bad-bd:  oklch(88.5% 0.062 18.334);
+
+  /* -- Brand palette · misty (default theme) · light ---------------------- */
+  --ink-ref-ink:       #15293C; /* strongest: titles, inverse surfaces (12.7:1 on bg) */
+  --ink-ref-ink-body:  #1B3245; /* body text */
+  --ink-ref-ink-mid:   #3F5E77; /* secondary text (5.9:1) */
+  --ink-ref-ink-faint: #6B8599; /* labels, hints (3.3:1 — decorative, not body) */
+  --ink-ref-on-ink:    #FFFFFF; /* text on an ink surface */
+  --ink-ref-bg:        #EEEEEE; /* page background (neutral gray, not palette cream) */
+  --ink-ref-surface:   #F8F8F8; /* one step brighter than the page */
+  --ink-ref-line:      #A6C8E2; /* solid border stroke */
+  --ink-ref-accent:    #619DC6; /* focus ring, secondary emphasis (never text) */
+  --ink-ref-seal:      #B04E2A; /* shu red: kicker, hover, seal accent (4.5:1) */
+  --ink-ref-decor:     #F4BAA3; /* peach: diamonds, divider midpoint (decoration only) */
+  --ink-ref-rule:        rgba(21, 41, 60, 0.12); /* hairline */
+  --ink-ref-rule-strong: rgba(21, 41, 60, 0.2);  /* card border */
+}
+
+/* -- Brand palette · misty · dark --------------------------------------- */
+:root.dark,
+:root[data-mode="dark"] {
+  --ink-ref-ink:       #E6EFF6;
+  --ink-ref-ink-body:  #E8F0F6;
+  --ink-ref-ink-mid:   #BBD0DF;
+  --ink-ref-ink-faint: #8FA7B8;
+  --ink-ref-on-ink:    #10202E;
+  --ink-ref-bg:        #10202E;
+  --ink-ref-surface:   #17293A;
+  --ink-ref-line:      #2C4254;
+  --ink-ref-accent:    #A6C8E2;
+  --ink-ref-seal:      #F4BAA3;
+  --ink-ref-decor:     #F4BAA3;
+  --ink-ref-rule:        rgba(255, 255, 255, 0.08);
+  --ink-ref-rule-strong: rgba(255, 255, 255, 0.14);
+
+  --ink-ref-status-good-fg: oklch(85% 0.12 150);
+  --ink-ref-status-good-bg: oklch(28% 0.045 150);
+  --ink-ref-status-good-bd: oklch(40% 0.07 150);
+  --ink-ref-status-ok-fg:   oklch(85% 0.1 254);
+  --ink-ref-status-ok-bg:   oklch(28% 0.045 254);
+  --ink-ref-status-ok-bd:   oklch(40% 0.07 254);
+  --ink-ref-status-mid-fg:  oklch(85% 0.12 80);
+  --ink-ref-status-mid-bg:  oklch(28% 0.045 80);
+  --ink-ref-status-mid-bd:  oklch(40% 0.07 80);
+  --ink-ref-status-low-fg:  oklch(85% 0.12 50);
+  --ink-ref-status-low-bg:  oklch(28% 0.045 50);
+  --ink-ref-status-low-bd:  oklch(40% 0.07 50);
+  --ink-ref-status-bad-fg:  oklch(85% 0.1 25);
+  --ink-ref-status-bad-bg:  oklch(28% 0.045 25);
+  --ink-ref-status-bad-bd:  oklch(40% 0.07 25);
+}
+
+/* -- Brand palette · warm (legacy theme) · light ------------------------ */
+:root[data-theme="warm"] {
+  --ink-ref-ink:       #10202E;
+  --ink-ref-ink-body:  #1A2C39;
+  --ink-ref-ink-mid:   #3C5163;
+  --ink-ref-ink-faint: #8397A8;
+  --ink-ref-on-ink:    #F4F1EA;
+  --ink-ref-bg:        #EEEEEE;
+  --ink-ref-surface:   #FFFFFF;
+  --ink-ref-line:      #C3CCD3;
+  --ink-ref-accent:    #2F6F7E; /* teal */
+  --ink-ref-seal:      #B3402F; /* shu red */
+  --ink-ref-decor:     #C8956D; /* ochre */
+  --ink-ref-rule:        #DFE4E8;
+  --ink-ref-rule-strong: #C3CCD3;
+}
+
+/* -- Brand palette · warm · dark (derived) ------------------------------ */
+:root[data-theme="warm"].dark,
+:root[data-theme="warm"][data-mode="dark"] {
+  --ink-ref-ink:       #EEF2F4;
+  --ink-ref-ink-body:  #E3E9EC;
+  --ink-ref-ink-mid:   #AEBCC5;
+  --ink-ref-ink-faint: #7E909B;
+  --ink-ref-on-ink:    #141B22;
+  --ink-ref-bg:        #141B22;
+  --ink-ref-surface:   #1B242D;
+  --ink-ref-line:      #33414C;
+  --ink-ref-accent:    #6FB3C0;
+  --ink-ref-seal:      #E08A6F;
+  --ink-ref-decor:     #D8B48F;
+  --ink-ref-rule:        rgba(255, 255, 255, 0.08);
+  --ink-ref-rule-strong: rgba(255, 255, 255, 0.14);
+}
+
+/* ============================================================================
+   inklot — 02 semantic tokens  (--ink-sys-*)
+   ----------------------------------------------------------------------------
+   Roles, not colors. Every component and page binds these. They map to
+   reference tokens (01), so a theme or mode swap flows through without the
+   component changing. Semantic tokens survive breaking releases; component
+   tokens (03) can be renamed or removed, so bind here first.
+
+   The mapping below is fixed. Themes and modes change the reference values,
+   not this file.
+   ============================================================================ */
+
+:root {
+  /* -- Surfaces ----------------------------------------------------------- */
+  --ink-sys-surface:         var(--ink-ref-bg);      /* page */
+  --ink-sys-surface-raised:  var(--ink-ref-surface); /* cards, inputs, panels */
+  --ink-sys-surface-inverse: var(--ink-ref-ink);     /* dark bars, solid buttons */
+
+  /* -- Text --------------------------------------------------------------- */
+  --ink-sys-text:            var(--ink-ref-ink-body); /* body */
+  --ink-sys-text-strong:     var(--ink-ref-ink);      /* titles */
+  --ink-sys-text-mid:        var(--ink-ref-ink-mid);  /* secondary */
+  --ink-sys-text-faint:      var(--ink-ref-ink-faint);/* labels, hints */
+  --ink-sys-text-on-inverse: var(--ink-ref-on-ink);   /* text on an inverse surface */
+
+  /* -- Lines and borders -------------------------------------------------- */
+  --ink-sys-border:       var(--ink-ref-line);        /* solid strokes */
+  --ink-sys-rule:         var(--ink-ref-rule);        /* hairline dividers */
+  --ink-sys-rule-strong:  var(--ink-ref-rule-strong); /* card frame line */
+
+  /* -- Accents ------------------------------------------------------------ */
+  --ink-sys-accent:          var(--ink-ref-accent); /* focus ring, secondary emphasis */
+  --ink-sys-accent-emphasis: var(--ink-ref-seal);   /* text-safe emphasis (kicker, hover) */
+  --ink-sys-decor:           var(--ink-ref-decor);   /* decoration only, never text */
+  --ink-sys-focus:           var(--ink-ref-accent);
+
+  /* -- Status (five tiers) ------------------------------------------------ */
+  --ink-sys-status-good-fg: var(--ink-ref-status-good-fg);
+  --ink-sys-status-good-bg: var(--ink-ref-status-good-bg);
+  --ink-sys-status-good-bd: var(--ink-ref-status-good-bd);
+  --ink-sys-status-ok-fg:   var(--ink-ref-status-ok-fg);
+  --ink-sys-status-ok-bg:   var(--ink-ref-status-ok-bg);
+  --ink-sys-status-ok-bd:   var(--ink-ref-status-ok-bd);
+  --ink-sys-status-mid-fg:  var(--ink-ref-status-mid-fg);
+  --ink-sys-status-mid-bg:  var(--ink-ref-status-mid-bg);
+  --ink-sys-status-mid-bd:  var(--ink-ref-status-mid-bd);
+  --ink-sys-status-low-fg:  var(--ink-ref-status-low-fg);
+  --ink-sys-status-low-bg:  var(--ink-ref-status-low-bg);
+  --ink-sys-status-low-bd:  var(--ink-ref-status-low-bd);
+  --ink-sys-status-bad-fg:  var(--ink-ref-status-bad-fg);
+  --ink-sys-status-bad-bg:  var(--ink-ref-status-bad-bg);
+  --ink-sys-status-bad-bd:  var(--ink-ref-status-bad-bd);
+}
+
+/* ============================================================================
+   inklot — 03 component tokens and classes  (--ink-comp-*, .ink-*)
+   ----------------------------------------------------------------------------
+   A thin set of signature primitives that appear in more than one project and
+   that generic component libraries do not carry: the double-line frame, the
+   shu-red kicker, the diamond divider, the native <details> accordion, status
+   pills. Each class binds semantic tokens (02). Component tokens (--ink-comp-*)
+   hold structural values only (padding, offset), never color — color comes
+   from semantic tokens. Typography binds the type-scale reference tokens,
+   which is the one allowed reference binding (see docs/architecture.md).
+
+   This layer is optional. A project can load only 01 + 02 and style with the
+   Tailwind adapter or its own CSS.
+   ============================================================================ */
+
+:root {
+  --ink-comp-frame-pad-block: 32px;
+  --ink-comp-frame-pad-inline: 32px;
+  --ink-comp-frame-pad-block-sm: 28px;
+  --ink-comp-frame-pad-inline-sm: 24px;
+  --ink-comp-frame-offset: 6px;
+  --ink-comp-btn-pad-block: 9px;
+  --ink-comp-btn-pad-inline: 20px;
+  --ink-comp-pill-pad-block: 2px;
+  --ink-comp-pill-pad-inline: 11px;
+  --ink-comp-field-gap: 5px;
+}
+
+/* -- Page base (opt in on <body class="ink-page">) ---------------------- */
+.ink-page {
+  margin: 0;
+  background: var(--ink-sys-surface);
+  color: var(--ink-sys-text);
+  font-family: var(--ink-ref-font-sans);
+  font-weight: var(--ink-ref-weight-light);
+  line-height: var(--ink-ref-leading-normal);
+  max-width: 100vw;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* -- Typography --------------------------------------------------------- */
+.ink-kicker {
+  font-family: var(--ink-ref-font-sans);
+  font-size: var(--ink-ref-text-2xs);
+  letter-spacing: var(--ink-ref-tracking-seal);
+  color: var(--ink-sys-accent-emphasis);
+}
+
+.ink-title {
+  font-family: var(--ink-ref-font-serif);
+  font-weight: var(--ink-ref-weight-light);
+  font-size: var(--ink-ref-text-display);
+  letter-spacing: var(--ink-ref-tracking-wide);
+  line-height: var(--ink-ref-leading-tight);
+  color: var(--ink-sys-text-strong);
+  margin: 0;
+}
+
+.ink-lede {
+  font-size: var(--ink-ref-text-md);
+  letter-spacing: var(--ink-ref-tracking-wide);
+  color: var(--ink-sys-text-mid); /* a lede is a full sentence: bind text-mid, which holds AA */
+  margin: 0;
+}
+
+.ink-subtitle {
+  font-size: var(--ink-ref-text-sm);
+  letter-spacing: var(--ink-ref-tracking-widest);
+  color: var(--ink-sys-text-faint);
+}
+
+/* -- Frame: double-line border card (no fill, square corners) ----------- */
+.ink-frame {
+  position: relative;
+  padding: var(--ink-comp-frame-pad-block) var(--ink-comp-frame-pad-inline);
+  border: var(--ink-ref-border-hair) solid var(--ink-sys-rule-strong);
+  outline: var(--ink-ref-border-hair) solid var(--ink-sys-rule);
+  outline-offset: var(--ink-comp-frame-offset);
+}
+@media (max-width: 700px) {
+  .ink-frame {
+    padding: var(--ink-comp-frame-pad-block-sm) var(--ink-comp-frame-pad-inline-sm);
+  }
+}
+
+/* -- Rules and dividers ------------------------------------------------- */
+.ink-rule {
+  border: none;
+  height: var(--ink-ref-border-hair);
+  background: var(--ink-sys-rule);
+  margin: 1.5rem 0;
+}
+
+/* line - diamond - line */
+.ink-divider {
+  border: none;
+  height: var(--ink-ref-border-hair);
+  background: var(--ink-sys-border);
+  margin: 1.75rem 0;
+  position: relative;
+}
+.ink-divider::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  background: var(--ink-sys-decor);
+  opacity: 0.6;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* soft gradient divider */
+.ink-divider-soft {
+  position: relative;
+  height: var(--ink-ref-border-thick);
+  border: none;
+  margin: 1.5rem 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--ink-sys-border) 20%,
+    var(--ink-sys-decor) 50%,
+    var(--ink-sys-border) 80%,
+    transparent 100%
+  );
+}
+
+/* -- Buttons ------------------------------------------------------------ */
+.ink-btn {
+  font-family: var(--ink-ref-font-sans);
+  font-size: var(--ink-ref-text-sm);
+  letter-spacing: var(--ink-ref-tracking-wider);
+  cursor: pointer;
+  padding: var(--ink-comp-btn-pad-block) var(--ink-comp-btn-pad-inline);
+  border: var(--ink-ref-border-hair) solid var(--ink-sys-surface-inverse);
+  background: var(--ink-sys-surface-inverse);
+  color: var(--ink-sys-text-on-inverse);
+  border-radius: var(--ink-ref-radius-none);
+  transition: background 0.15s var(--ink-ref-ease-out), color 0.15s var(--ink-ref-ease-out);
+}
+.ink-btn--ghost {
+  background: transparent;
+  color: var(--ink-sys-text);
+}
+.ink-btn--ghost:hover {
+  background: var(--ink-sys-surface-inverse);
+  color: var(--ink-sys-text-on-inverse);
+}
+.ink-btn--seal {
+  border-color: var(--ink-sys-accent-emphasis);
+  background: transparent;
+  color: var(--ink-sys-accent-emphasis);
+}
+.ink-btn--seal:hover {
+  background: var(--ink-sys-accent-emphasis);
+  color: var(--ink-sys-text-on-inverse);
+}
+.ink-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* -- Pills (status) ----------------------------------------------------- */
+.ink-pill,
+.ink-tag {
+  display: inline-block;
+  font-size: var(--ink-ref-text-xs);
+  letter-spacing: var(--ink-ref-tracking-wide);
+  padding: var(--ink-comp-pill-pad-block) var(--ink-comp-pill-pad-inline);
+  border: var(--ink-ref-border-hair) solid var(--ink-sys-border);
+  color: var(--ink-sys-text-mid);
+}
+.ink-pill--good { color: var(--ink-sys-status-good-fg); background: var(--ink-sys-status-good-bg); border-color: var(--ink-sys-status-good-bd); }
+.ink-pill--ok   { color: var(--ink-sys-status-ok-fg);   background: var(--ink-sys-status-ok-bg);   border-color: var(--ink-sys-status-ok-bd); }
+.ink-pill--mid  { color: var(--ink-sys-status-mid-fg);  background: var(--ink-sys-status-mid-bg);  border-color: var(--ink-sys-status-mid-bd); }
+.ink-pill--low  { color: var(--ink-sys-status-low-fg);  background: var(--ink-sys-status-low-bg);  border-color: var(--ink-sys-status-low-bd); }
+.ink-pill--bad  { color: var(--ink-sys-status-bad-fg);  background: var(--ink-sys-status-bad-bg);  border-color: var(--ink-sys-status-bad-bd); }
+
+.ink-tag--accent { border-color: var(--ink-sys-accent); color: var(--ink-sys-accent); }
+.ink-tag--seal   { border-color: var(--ink-sys-accent-emphasis); color: var(--ink-sys-accent-emphasis); }
+
+/* -- Form field --------------------------------------------------------- */
+.ink-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ink-comp-field-gap);
+}
+/* Row of fields. Aligns to the top so single-line labels line up and every
+   input shares the same baseline, even when one field carries a hint or a
+   longer label. A hint hangs below its input without shifting the row. */
+.ink-field-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 22px;
+  align-items: start;
+}
+.ink-field > label {
+  font-size: var(--ink-ref-text-xs);
+  letter-spacing: var(--ink-ref-tracking-wider);
+  color: var(--ink-sys-text-mid);
+}
+.ink-field input,
+.ink-field select {
+  font-family: var(--ink-ref-font-sans);
+  font-size: var(--ink-ref-text-lg);
+  padding: 7px 9px;
+  border: var(--ink-ref-border-hair) solid var(--ink-sys-rule-strong);
+  background: var(--ink-sys-surface-raised);
+  color: var(--ink-sys-text);
+  border-radius: var(--ink-ref-radius-none);
+}
+.ink-field input:focus-visible,
+.ink-field select:focus-visible {
+  outline: var(--ink-ref-border-thick) solid var(--ink-sys-focus);
+  outline-offset: 1px;
+}
+.ink-field .ink-hint {
+  font-size: var(--ink-ref-text-xs);
+  letter-spacing: var(--ink-ref-tracking-tight);
+  color: var(--ink-sys-text-faint);
+}
+
+/* -- Accordion: native <details> with a rotating marker ----------------- */
+.ink-details {
+  border-bottom: var(--ink-ref-border-hair) solid var(--ink-sys-rule);
+}
+.ink-details > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 4px;
+  font-family: var(--ink-ref-font-serif);
+  font-size: var(--ink-ref-text-xl);
+  letter-spacing: var(--ink-ref-tracking-wide);
+  color: var(--ink-sys-text-strong);
+}
+.ink-details > summary::-webkit-details-marker { display: none; }
+.ink-details > summary::before {
+  content: "\25B8"; /* ▸ */
+  font-size: var(--ink-ref-text-xs);
+  color: var(--ink-sys-accent);
+  transition: transform 0.18s var(--ink-ref-ease-out);
+}
+.ink-details[open] > summary::before { transform: rotate(90deg); }
+.ink-details-body {
+  padding: 2px 4px 20px 24px;
+  font-size: var(--ink-ref-text-lg);
+  line-height: var(--ink-ref-leading-loose);
+  color: var(--ink-sys-text);
+}
+
+/* -- Segmented control -------------------------------------------------- */
+.ink-seg {
+  display: inline-flex;
+  border: var(--ink-ref-border-hair) solid var(--ink-sys-border);
+}
+.ink-seg > button {
+  font-family: var(--ink-ref-font-sans);
+  font-size: var(--ink-ref-text-sm);
+  letter-spacing: var(--ink-ref-tracking-wide);
+  padding: 6px 18px;
+  border: none;
+  background: transparent;
+  color: var(--ink-sys-text-mid);
+  cursor: pointer;
+  transition: background 0.15s var(--ink-ref-ease-out), color 0.15s var(--ink-ref-ease-out);
+}
+.ink-seg > button + button { border-left: var(--ink-ref-border-hair) solid var(--ink-sys-border); }
+.ink-seg > button:hover { color: var(--ink-sys-text-strong); }
+.ink-seg > button[aria-selected="true"],
+.ink-seg > button.is-active {
+  background: var(--ink-sys-surface-inverse);
+  color: var(--ink-sys-text-on-inverse);
+}
+
+/* -- Long-form prose (markdown output) ---------------------------------- */
+.ink-prose {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.ink-prose h2 {
+  font-family: var(--ink-ref-font-serif);
+  color: var(--ink-sys-text-strong);
+  font-size: var(--ink-ref-text-3xl);
+  font-weight: var(--ink-ref-weight-bold);
+  margin: 1.75rem 0 0.5rem;
+}
+.ink-prose h2:first-of-type { margin-top: 0.75rem; }
+.ink-prose h3 {
+  color: var(--ink-sys-text);
+  font-size: var(--ink-ref-text-2xl);
+  font-weight: var(--ink-ref-weight-semibold);
+  letter-spacing: 0.02em;
+  margin: 1.25rem 0 0.5rem;
+}
+.ink-prose p { line-height: var(--ink-ref-leading-normal); margin-bottom: 0.75rem; }
+.ink-prose strong { font-weight: var(--ink-ref-weight-semibold); }
+.ink-prose ul,
+.ink-prose ol { padding-left: 1.25rem; margin-bottom: 0.75rem; }
+.ink-prose li { line-height: var(--ink-ref-leading-normal); margin-bottom: 0.25rem; }
+.ink-prose hr {
+  border: none;
+  height: var(--ink-ref-border-hair);
+  background: var(--ink-sys-border);
+  margin: 1.75rem 0;
+  position: relative;
+}
+.ink-prose hr::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  background: var(--ink-sys-decor);
+  opacity: 0.5;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* -- Reveal animation --------------------------------------------------- */
+@keyframes ink-roll-from-left {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: none; }
+}
+.ink-reveal { animation: ink-roll-from-left 0.55s var(--ink-ref-ease-out) both; }
+.ink-reveal-d1 { animation-delay: 0.08s; }
+.ink-reveal-d2 { animation-delay: 0.16s; }
+.ink-reveal-d3 { animation-delay: 0.24s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-reveal { animation: none; }
+  .ink-details > summary::before { transition: none; }
+}
+
+/* -- Animated underline link -------------------------------------------- */
+.ink-link {
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+}
+.ink-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: var(--ink-ref-border-hair);
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s var(--ink-ref-ease-out);
+}
+.ink-link:hover::after { transform: scaleX(1); transform-origin: left; }
+

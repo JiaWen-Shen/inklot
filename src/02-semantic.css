@@ -1,0 +1,53 @@
+/* ============================================================================
+   inklot — 02 semantic tokens  (--ink-sys-*)
+   ----------------------------------------------------------------------------
+   Roles, not colors. Every component and page binds these. They map to
+   reference tokens (01), so a theme or mode swap flows through without the
+   component changing. Semantic tokens survive breaking releases; component
+   tokens (03) can be renamed or removed, so bind here first.
+
+   The mapping below is fixed. Themes and modes change the reference values,
+   not this file.
+   ============================================================================ */
+
+:root {
+  /* -- Surfaces ----------------------------------------------------------- */
+  --ink-sys-surface:         var(--ink-ref-bg);      /* page */
+  --ink-sys-surface-raised:  var(--ink-ref-surface); /* cards, inputs, panels */
+  --ink-sys-surface-inverse: var(--ink-ref-ink);     /* dark bars, solid buttons */
+
+  /* -- Text --------------------------------------------------------------- */
+  --ink-sys-text:            var(--ink-ref-ink-body); /* body */
+  --ink-sys-text-strong:     var(--ink-ref-ink);      /* titles */
+  --ink-sys-text-mid:        var(--ink-ref-ink-mid);  /* secondary */
+  --ink-sys-text-faint:      var(--ink-ref-ink-faint);/* labels, hints */
+  --ink-sys-text-on-inverse: var(--ink-ref-on-ink);   /* text on an inverse surface */
+
+  /* -- Lines and borders -------------------------------------------------- */
+  --ink-sys-border:       var(--ink-ref-line);        /* solid strokes */
+  --ink-sys-rule:         var(--ink-ref-rule);        /* hairline dividers */
+  --ink-sys-rule-strong:  var(--ink-ref-rule-strong); /* card frame line */
+
+  /* -- Accents ------------------------------------------------------------ */
+  --ink-sys-accent:          var(--ink-ref-accent); /* focus ring, secondary emphasis */
+  --ink-sys-accent-emphasis: var(--ink-ref-seal);   /* text-safe emphasis (kicker, hover) */
+  --ink-sys-decor:           var(--ink-ref-decor);   /* decoration only, never text */
+  --ink-sys-focus:           var(--ink-ref-accent);
+
+  /* -- Status (five tiers) ------------------------------------------------ */
+  --ink-sys-status-good-fg: var(--ink-ref-status-good-fg);
+  --ink-sys-status-good-bg: var(--ink-ref-status-good-bg);
+  --ink-sys-status-good-bd: var(--ink-ref-status-good-bd);
+  --ink-sys-status-ok-fg:   var(--ink-ref-status-ok-fg);
+  --ink-sys-status-ok-bg:   var(--ink-ref-status-ok-bg);
+  --ink-sys-status-ok-bd:   var(--ink-ref-status-ok-bd);
+  --ink-sys-status-mid-fg:  var(--ink-ref-status-mid-fg);
+  --ink-sys-status-mid-bg:  var(--ink-ref-status-mid-bg);
+  --ink-sys-status-mid-bd:  var(--ink-ref-status-mid-bd);
+  --ink-sys-status-low-fg:  var(--ink-ref-status-low-fg);
+  --ink-sys-status-low-bg:  var(--ink-ref-status-low-bg);
+  --ink-sys-status-low-bd:  var(--ink-ref-status-low-bd);
+  --ink-sys-status-bad-fg:  var(--ink-ref-status-bad-fg);
+  --ink-sys-status-bad-bg:  var(--ink-ref-status-bad-bg);
+  --ink-sys-status-bad-bd:  var(--ink-ref-status-bad-bd);
+}
