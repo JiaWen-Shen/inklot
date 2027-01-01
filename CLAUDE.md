@@ -8,10 +8,9 @@ inklot is a reusable design system for editorial, oriental-divination web tools.
 It ships one visual language as three layers of CSS custom properties. It has no
 runtime dependencies. The tools run on plain Node.
 
-It was extracted from two sibling projects that already shared the language:
-`fortune-stick-web` (聖籤解視覺系統 v3, the `misty` theme) and `ziwei-chart-web`
-(the `warm` theme). This repository does not change those projects. See
-`ROADMAP.md` for the migration plan, which needs the owner's go-ahead.
+It was extracted from two sibling divination web projects that already shared
+the language. One is the source of the `misty` theme, the other of `warm`.
+This repository does not change those projects. See `ROADMAP.md`.
 
 ## Layout
 

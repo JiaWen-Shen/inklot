@@ -10,8 +10,8 @@
    bound on purpose (see docs/architecture.md, "Binding rule").
 
    Color sources (two deliberate, peer palettes, not one derived from the other):
-     misty  = 聖籤解視覺系統 v3 (fortune-stick-web, DESIGN.md 2026-12-25)
-     warm   = ziwei-chart-web editorial palette
+     misty  = the cooler of the two source palettes
+     warm   = the editorial palette of the other source project
    Status ramp (shared across themes) = Tailwind green/blue/amber/orange/red,
    expressed in oklch so the dark set is a hue-locked inversion.
    ============================================================================ */

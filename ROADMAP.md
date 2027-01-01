@@ -15,18 +15,12 @@ It is not started, and it needs a decision before any of it runs.
       visible without a checkout.
 - [ ] Write a one-page getting-started for a brand-new project.
 
-## Migrate the source projects (needs the owner's go-ahead)
+## Migrate the source projects
 
-inklot was extracted from two projects. Neither is changed yet. Migration is a
-separate step.
-
-- [ ] `fortune-stick-web`: replace the hand-written tokens in `globals.css` with
-      the inklot Tailwind adapter, and swap the `.stick-frame` and `.sc-*`
-      classes for the inklot equivalents where they match.
-- [ ] `ziwei-chart-web`: replace the inline `:root` palette with
-      `dist/inklot.css`, theme `warm`, and map its classes to `.ink-*`.
-- [ ] `fortune-toolkit/ziwei/theme.css`: already a v3 port. Fold it into inklot,
-      theme `misty`.
+inklot was extracted from two projects. Migration of each is a separate step,
+tracked privately. The pattern is the same in every case: replace the project's
+own `:root` palette or hand-written tokens with `dist/inklot.css` or the
+Tailwind adapter, pick a theme, then map the project's classes to `.ink-*`.
 
 After each migration, run the project's own visual check before and after, so
 the change is visual-neutral.

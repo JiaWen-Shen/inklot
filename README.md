@@ -6,8 +6,8 @@ drop in one file and look consistent from the first screen.
 
 The language is a serif-and-sans Traditional Chinese pairing, wide letter
 spacing, light weights, a shu-red (朱) seal accent, square borders with no fill,
-and a neutral gray background. It comes from two projects that already share it:
-`fortune-stick-web` (聖籤解視覺系統 v3) and `ziwei-chart-web`.
+and a neutral gray background. It was extracted from two divination web
+projects that already shared the language.
 
 ## What you get
 

@@ -2,7 +2,7 @@
    inklot — Tailwind v4 adapter
    ----------------------------------------------------------------------------
    For projects that use Tailwind v4 as the utility engine (for example
-   fortune-stick-web). It loads the inklot token layers, then maps Tailwind
+   a Tailwind project). It loads the inklot token layers, then maps Tailwind
    theme keys to the semantic tokens so utilities like `bg-surface`,
    `text-mid` and `border-line` resolve to inklot values across both themes
    and both modes.
